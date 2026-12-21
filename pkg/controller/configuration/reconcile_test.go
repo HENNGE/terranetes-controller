@@ -2588,7 +2588,7 @@ terraform {
 
 			expectedArgs := []string{
 				"--comment=Retrieve policy source",
-				"--command=/bin/source --dest=/run/checkov --source=https://github.com/appvia/terranetes-policy?ref=main",
+				"--command=/bin/source --dest=/run/checkov --source='https://github.com/appvia/terranetes-policy?ref=main'",
 			}
 
 			Expect(len(job.Spec.Template.Spec.Containers)).To(Equal(2))
@@ -2797,7 +2797,7 @@ terraform {
 				Expect(source.Args).To(Equal([]string{
 					"--comment=Retrieve external source for test",
 					"--command=/bin/mkdir -p /run/policy",
-					"--command=/bin/source --dest=/run/policy/test --source=https://example.com//dir",
+					"--command=/bin/source --dest=/run/policy/test --source='https://example.com//dir'",
 				}))
 				Expect(source.EnvFrom).To(Equal([]v1.EnvFromSource{
 					{

@@ -93,7 +93,7 @@ spec:
             - --command=/bin/mkdir -p /run/steps
             - --command=/bin/cp /run/config/* /data
             - --command=/bin/cp /bin/step /run/bin/step
-            - --command=/bin/source --dest=/data --source={{ .Configuration.Module }}
+            - --command=/bin/source --dest=/data --source={{ squote .Configuration.Module }}
           env:
             - name: HOME
               value: /data
@@ -159,7 +159,7 @@ spec:
             - /run/bin/step
           args:
             - --comment=Retrieve policy source
-            - --command=/bin/source --dest=/run/checkov --source={{ .Policy.Source.URL }}
+            - --command=/bin/source --dest=/run/checkov --source={{ squote .Policy.Source.URL }}
           envFrom:
           {{- if and (.Policy.Source.SecretRef) (.Policy.Source.SecretRef.Name) }}
             - secretRef
@@ -191,7 +191,7 @@ spec:
           args:
             - --comment=Retrieve external source for {{ .Name }}
             - --command=/bin/mkdir -p /run/policy
-            - --command=/bin/source --dest=/run/policy/{{ .Name }} --source={{ .URL }}
+            - --command=/bin/source --dest=/run/policy/{{ .Name }} --source={{ squote .URL }}
           envFrom:
           {{- if and (.SecretRef) (.SecretRef.Name) }}
             - secretRef:

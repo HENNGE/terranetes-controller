@@ -54,6 +54,23 @@ func TestNewTerraformPlan(t *testing.T) {
 				assert.NotContains(t, job.Spec.Template.Spec.Containers[0].Args[1], "--var-file variables.tfvars")
 			},
 		},
+		{
+			name: "When module has multiple query parameters, the source is shell quoted",
+			conf: &v1alpha1.Configuration{
+				Spec: v1alpha1.ConfigurationSpec{
+					Module: "https://github.com/org/repo?ref=my-branch&depth=1",
+				},
+			},
+			provider: &v1alpha1.Provider{},
+			opts: jobs.Options{
+				Template: assets.MustAsset("job.yaml.tpl"),
+			},
+			checkJob: func(t *testing.T, job *batchv1.Job) {
+				require.NotEmpty(t, job.Spec.Template.Spec.InitContainers)
+				assert.Contains(t, job.Spec.Template.Spec.InitContainers[0].Args,
+					"--command=/bin/source --dest=/data --source='https://github.com/org/repo?ref=my-branch&depth=1'")
+			},
+		},
 	}
 	for _, tc := range cases {
 		t.Run(tc.name, func(t *testing.T) {
